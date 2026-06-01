@@ -1,4 +1,10 @@
 /* Estilos Globais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     background-color: #f9f9f9;
@@ -40,6 +46,31 @@ body {
   form button:hover {
     background-color: #27ae60;
   }
+
+  .botoes-formulario {
+    display: flex;
+    gap: 10px;
+  }
+
+  .botoes-formulario button {
+    flex: 1;
+  }
+
+  .btn-cadastrar {
+    background-color: #3498db;
+  }
+
+  .btn-cadastrar:hover {
+    background-color: #2980b9;
+  }
+
+  .btn-ia {
+    background-color: #8e44ad;
+  }
+
+  .btn-ia:hover {
+    background-color: #7d3c98;
+  }
   
   /* Lista de Pacientes */
   ul {
@@ -49,7 +80,7 @@ body {
     margin: 0 auto;
   }
   ul li {
-    background-color: D2D2D2;
+    background-color: #d2d2d2;
     margin-bottom: 12px;
     padding: 15px;
     border-left: 5px solid #3498db;
@@ -82,4 +113,483 @@ body {
     color: #7f8c8d;
     font-style: italic;
     text-align: center;
+  }
+
+  /* ========== LOADING IA ========== */
+  .loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+
+  .loading-container {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .loading-spinner {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+  }
+
+  .coracao {
+    width: 60px;
+    height: 60px;
+    background: #e74c3c;
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    transform: rotate(45deg);
+    animation: pulsar 0.8s ease-in-out infinite;
+    z-index: 2;
+    border-radius: 0 0 0 0;
+  }
+
+  .coracao::before,
+  .coracao::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #e74c3c;
+  }
+
+  .coracao::before {
+    left: -30px;
+    top: 0;
+  }
+
+  .coracao::after {
+    left: 0;
+    top: -30px;
+  }
+
+  @keyframes pulsar {
+    0%, 100% { transform: rotate(45deg) scale(1); }
+    50% { transform: rotate(45deg) scale(1.15); }
+  }
+
+  .onda {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border: 3px solid #e74c3c;
+    border-radius: 50%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    z-index: 1;
+  }
+
+  .onda-1 { animation: onda-expandir 2s ease-out infinite; }
+  .onda-2 { animation: onda-expandir 2s ease-out infinite 0.6s; }
+  .onda-3 { animation: onda-expandir 2s ease-out infinite 1.2s; }
+
+  @keyframes onda-expandir {
+    0% { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+
+  .loading-titulo {
+    color: #2c3e50;
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+  }
+
+  .loading-mensagens {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .mensagem-animada {
+    color: #7f8c8d;
+    font-size: 0.95rem;
+    animation: fadeInOut 0.3s ease-in;
+  }
+
+  @keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(6px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .loading-barra-container {
+    width: 100%;
+    height: 6px;
+    background: #ecf0f1;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .loading-barra-progresso {
+    height: 100%;
+    background: linear-gradient(90deg, #e74c3c, #8e44ad);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+
+  .loading-status {
+    color: #95a5a6;
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+
+  /* ========== DIAGNÓSTICO OVERLAY ========== */
+  .diagnostico-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+
+  .diagnostico-container {
+    background: #ffffff;
+    border-radius: 16px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .diagnostico-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #ecf0f1;
+  }
+
+  .diagnostico-header h2 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    margin: 0;
+  }
+
+  .btn-fechar {
+    background: none;
+    border: 2px solid #e74c3c;
+    color: #e74c3c;
+    padding: 6px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+  }
+
+  .btn-fechar:hover {
+    background: #e74c3c;
+    color: #ffffff;
+  }
+
+  .paciente-info {
+    margin-bottom: 24px;
+  }
+
+  .paciente-info h3 {
+    color: #2c3e50;
+    margin-bottom: 12px;
+  }
+
+  .info-medicas {
+    background: #f8f9fa;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  .info-medicas p {
+    margin-bottom: 6px;
+    color: #34495e;
+  }
+
+  .descricao-pressao {
+    color: #7f8c8d;
+    font-style: italic;
+    font-size: 0.9rem;
+  }
+
+  .timestamp {
+    color: #95a5a6;
+    font-size: 0.85rem;
+    text-align: right;
+  }
+
+  /* Risco Card */
+  .risco-card {
+    border: 3px solid #2ecc71;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .risco-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .risco-texto {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #2c3e50;
+  }
+
+  .risco-header h3 {
+    color: #2c3e50;
+    margin-bottom: 4px;
+  }
+
+  .risco-header p {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+  }
+
+  .risco-barra {
+    width: 100%;
+    height: 12px;
+    background: #ecf0f1;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .risco-progresso {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1s ease;
+  }
+
+  /* Recomendações */
+  .recomendacoes-section {
+    margin-bottom: 24px;
+  }
+
+  .recomendacoes-section h3 {
+    color: #2c3e50;
+    margin-bottom: 12px;
+  }
+
+  .recomendacoes-lista {
+    list-style: none;
+    padding: 0;
+  }
+
+  .recomendacoes-lista li {
+    background: #f0fdf4;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    border-left: 4px solid #2ecc71;
+    color: #2d3748;
+    font-size: 0.95rem;
+  }
+
+  /* Próxima Consulta */
+  .proxima-consulta {
+    background: #ebf5fb;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    text-align: center;
+    border: 1px solid #d6eaf8;
+  }
+
+  .proxima-consulta h3 {
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+
+  .data-consulta {
+    color: #2980b9;
+    font-size: 1.1rem;
+    font-weight: bold;
+  }
+
+  /* Botão Detalhes */
+  .btn-detalhes {
+    width: 100%;
+    padding: 10px;
+    background: #f8f9fa;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #495057;
+    margin-bottom: 16px;
+    transition: all 0.2s;
+  }
+
+  .btn-detalhes:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+  }
+
+  /* Detalhes Técnicos */
+  .detalhes-tecnicos {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .detalhes-tecnicos h4 {
+    color: #2c3e50;
+    margin-bottom: 12px;
+  }
+
+  .detalhes-tecnicos ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin-bottom: 16px;
+  }
+
+  .detalhes-tecnicos ul li {
+    background: none;
+    border: none;
+    padding: 4px 0;
+    margin: 0;
+    color: #34495e;
+    font-size: 0.9rem;
+    box-shadow: none;
+  }
+
+  .confiabilidade {
+    margin-bottom: 16px;
+  }
+
+  .confiabilidade p {
+    margin-bottom: 8px;
+    color: #2c3e50;
+  }
+
+  .confiabilidade-barra {
+    width: 100%;
+    height: 8px;
+    background: #ecf0f1;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .confiabilidade-progresso {
+    height: 100%;
+    background: linear-gradient(90deg, #f39c12, #2ecc71);
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+
+  /* Aviso Ético */
+  .aviso-etico {
+    background: #fef9e7;
+    border: 1px solid #f9e79f;
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .aviso-etico h4 {
+    color: #d4ac0d;
+    margin-bottom: 8px;
+  }
+
+  .aviso-etico p {
+    color: #7d6608;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .aviso-etico strong {
+    color: #b7950b;
+  }
+
+  /* Ações do Diagnóstico */
+  .acoes-diagnostico {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .acoes-diagnostico button {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+
+  .btn-salvar {
+    background: #2ecc71;
+    color: white;
+  }
+
+  .btn-salvar:hover {
+    background: #27ae60;
+  }
+
+  .btn-compartilhar {
+    background: #3498db;
+    color: white;
+  }
+
+  .btn-compartilhar:hover {
+    background: #2980b9;
+  }
+
+  .btn-nova-analise {
+    background: #8e44ad;
+    color: white;
+  }
+
+  .btn-nova-analise:hover {
+    background: #7d3c98;
+  }
+
+  /* Scrollbar para o modal */
+  .diagnostico-container::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .diagnostico-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+  }
+
+  .diagnostico-container::-webkit-scrollbar-thumb {
+    background: #bdc3c7;
+    border-radius: 3px;
+  }
+
+  .diagnostico-container::-webkit-scrollbar-thumb:hover {
+    background: #95a5a6;
   }
